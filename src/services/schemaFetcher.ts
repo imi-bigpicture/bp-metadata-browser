@@ -181,11 +181,11 @@ export function getSchemaMetadata(): SchemaMetadata | null {
 }
 
 /**
- * Check if schemas are cached
+ * Check if every schema is cached. The metadata alone isn't enough: files that
+ * came from the bundled copy, or didn't fit in localStorage, are never stored.
  */
 export function hasCachedSchemas(): boolean {
-  const metadata = getSchemaMetadata();
-  return metadata !== null && metadata.branch === MSMDAD_BRANCH && metadata.fileCount === SCHEMA_FILES.length;
+  return getSchemaMetadata()?.branch === MSMDAD_BRANCH && SCHEMA_FILES.every((filename) => getCachedSchema(filename));
 }
 
 /**

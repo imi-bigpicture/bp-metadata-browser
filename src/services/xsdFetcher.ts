@@ -176,7 +176,7 @@ export function getXsdMetadata(): XsdMetadata | null {
  */
 export function hasCachedXsdSchemas(): boolean {
   const metadata = getXsdMetadata();
-  return metadata !== null && metadata.fileCount === XSD_FILES.length;
+  return metadata !== null && XSD_FILES.every((filename) => localStorage.getItem(CACHE_KEY_PREFIX + filename));
 }
 
 /**

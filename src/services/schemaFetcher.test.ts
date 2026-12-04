@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchAllSchemas, getSchemaMetadata, SCHEMA_FILES } from "./schemaFetcher";
+import { fetchAllSchemas, getSchemaMetadata, hasCachedSchemas, SCHEMA_FILES } from "./schemaFetcher";
 
 function makeMemoryStorage(): Storage {
   const store = new Map<string, string>();
@@ -51,5 +51,13 @@ describe("schemaFetcher MSMdad source", () => {
 
     expect(result.schemas.get(filename)).toBe("<Entity />");
     expect(localStorage.getItem(`msmdad_schema_main_${filename}`)).toBe("<Entity />");
+  });
+
+  it("only reports schemas as cached when every file is stored", async () => {
+    await fetchAllSchemas(true);
+    expect(hasCachedSchemas()).toBe(true);
+
+    localStorage.removeItem(`msmdad_schema_main_${SCHEMA_FILES[0]}`);
+    expect(hasCachedSchemas()).toBe(false);
   });
 });
