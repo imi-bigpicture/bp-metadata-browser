@@ -30,7 +30,7 @@ const XSD_FILES = [
 ];
 
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/imi-bigpicture/bigpicture-metaflex/main/src';
-const LOCAL_FALLBACK_BASE = '/metaflex';
+const LOCAL_FALLBACK_BASE = `${import.meta.env.BASE_URL}metaflex`;
 const CACHE_KEY_PREFIX = 'metaflex_xsd_';
 const METADATA_KEY = 'metaflex_metadata';
 

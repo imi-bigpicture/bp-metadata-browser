@@ -36,7 +36,7 @@ const SCHEMA_FILES = [
 
 const MSMDAD_BRANCH = 'main';
 const GITHUB_RAW_BASE = `https://raw.githubusercontent.com/imi-bigpicture/bigpicture-msmdad/${MSMDAD_BRANCH}/src`;
-const LOCAL_FALLBACK_BASE = '/msmdad';
+const LOCAL_FALLBACK_BASE = `${import.meta.env.BASE_URL}msmdad`;
 // Branch-specific keys prevent a deployed update from silently reusing XML
 // cached from the retired `initial` branch.
 const CACHE_KEY_PREFIX = `msmdad_schema_${MSMDAD_BRANCH}_`;
