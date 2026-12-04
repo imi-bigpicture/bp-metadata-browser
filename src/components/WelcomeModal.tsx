@@ -45,7 +45,7 @@ export const WelcomeModal = ({ isOpen, onOpenChange }: WelcomeModalProps) => {
               <Database className="w-6 h-6 text-primary-foreground" />
             </div>
             <DialogTitle className="text-xl">
-              Welcome to bpmetrics Config Builder
+              Welcome to Bigpicture Metadata Browser
             </DialogTitle>
           </div>
           <DialogDescription className="text-base">

@@ -366,7 +366,7 @@ const Index = () => {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:text-2xl font-bold text-foreground leading-tight">bpmetrics Config Builder</h1>
+                  <h1 className="text-lg sm:text-2xl font-bold text-foreground leading-tight">Bigpicture Metadata Browser</h1>
                   <ChangelogPopover />
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground">Metadata Extraction Helper</p>

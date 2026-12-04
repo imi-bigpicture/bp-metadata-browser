@@ -1,4 +1,4 @@
-# bpmetrics Config Builder
+# Bigpicture Metadata Browser
 
 A standalone explorer for Bigpicture MSMdad and XSD schemas — browse entities and attributes and export your selection as JSON. Originally developed as a byproduct of the bpmetrics task; it is not functionally tied to it.
 
@@ -82,7 +82,7 @@ src/
 
 ## Author
 
-Originally created and authored by Emre Balsever. Contributed to the imi-bigpicture organization as an open-source project ([imi-bigpicture/bpmetrics-config-builder](https://github.com/imi-bigpicture/bpmetrics-config-builder)); see [LICENSE](LICENSE) for the copyright notice.
+Originally created and authored by Emre Balsever. Contributed to the imi-bigpicture organization as an open-source project ([imi-bigpicture/bp-metadata-browser](https://github.com/imi-bigpicture/bp-metadata-browser)); see [LICENSE](LICENSE) for the copyright notice.
 
 ## License
 
