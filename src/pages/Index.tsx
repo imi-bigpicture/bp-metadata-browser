@@ -202,38 +202,6 @@ const Index = () => {
     setSelectedAttributes(newSelectedAttributes);
   };
 
-  const handleSelectSlidetapMinimum = () => {
-    const targetIds = ["biological_being", "case", "specimen", "block", "slide", "image"];
-    const ids: string[] = [];
-    const missing: string[] = [];
-    for (const target of targetIds) {
-      // Match against entity id with or without "_entity" suffix, plus name fallback
-      const entity =
-        entities.find((e) => e.id === target) ||
-        entities.find((e) => e.id === `${target}_entity`) ||
-        entities.find((e) => e.id.replace(/_entity$/, "") === target) ||
-        entities.find((e) => e.name.toLowerCase().replace(/\s+entity$/, "").replace(/\s+/g, "_") === target);
-      if (!entity) {
-        missing.push(target);
-        continue;
-      }
-      for (const attr of entity.attributes) {
-        if (attr.required) ids.push(attr.id);
-      }
-    }
-
-    const toAdd = ids.filter((id) => !selectedAttributes.has(id));
-    if (toAdd.length === 0) {
-      toast.info("All MSMdad-required slidetap attributes are already selected");
-    } else {
-      handleToggleManyAttributes(toAdd, true);
-      toast.success(`Added ${toAdd.length} MSMdad-required attribute${toAdd.length === 1 ? "" : "s"}`);
-    }
-    if (missing.length > 0) {
-      toast.warning(`Entities not found in loaded schema: ${missing.join(", ")}`);
-    }
-  };
-
   const handleClearAll = () => {
     setSelections([]);
     setSelectedAttributes(new Set());
@@ -594,7 +562,6 @@ const Index = () => {
                         selectedAttributes={selectedAttributes}
                         onToggleAttribute={handleToggleAttribute}
                         onToggleManyAttributes={handleToggleManyAttributes}
-                        onSelectSlidetapMinimum={handleSelectSlidetapMinimum}
                       />
                     ) : (
                       <div className="flex items-center justify-center h-full bg-card rounded-lg border">
