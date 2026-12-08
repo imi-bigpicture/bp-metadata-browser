@@ -8,7 +8,6 @@ import { AttributeTable } from "@/components/AttributeTable";
 import { SelectionPanel } from "@/components/SelectionPanel";
 import { JsonPreview } from "@/components/JsonPreview";
 import { ReferenceGraph } from "@/components/ReferenceGraph";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -374,34 +373,16 @@ const Index = () => {
             </div>
             <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:flex-wrap lg:justify-end">
               <div className="contents sm:flex sm:items-center sm:gap-2">
-                <HoverCard openDelay={150} closeDelay={100}>
-                  <HoverCardTrigger asChild>
-                    <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex sm:w-auto">
-                      <a
-                        href="https://github.com/imi-bigpicture/bigpicture-msmdad/tree/main"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        MSMDAD Repo
-                        <ExternalLink className="ml-2 h-3.5 w-3.5 text-muted-foreground" />
-                      </a>
-                    </Button>
-                  </HoverCardTrigger>
-                  <HoverCardContent align="start" className="w-72">
-                    <p className="text-sm text-muted-foreground">
-                      A companion editor where you can pull the MSMDAD repository into your own GitHub, edit it, save, and open a pull request with suggestions.
-                    </p>
-                    <a
-                      href="https://msmdad-editor.tools.balsever.se/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-                    >
-                      Open MSMDAD Editor
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </HoverCardContent>
-                </HoverCard>
+                <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex sm:w-auto">
+                  <a
+                    href="https://github.com/imi-bigpicture/bigpicture-msmdad/tree/main"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    MSMDAD Repo
+                    <ExternalLink className="ml-2 h-3.5 w-3.5 text-muted-foreground" />
+                  </a>
+                </Button>
                 <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex sm:w-auto">
                   <a
                     href="https://github.com/imi-bigpicture/bigpicture-metaflex"
@@ -440,11 +421,6 @@ const Index = () => {
                   <DropdownMenuItem asChild>
                     <a href="https://github.com/imi-bigpicture/bigpicture-msmdad/tree/main" target="_blank" rel="noopener noreferrer">
                       MSMDAD <ExternalLink className="ml-auto h-3.5 w-3.5" />
-                    </a>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <a href="https://msmdad-editor.tools.balsever.se/" target="_blank" rel="noopener noreferrer">
-                      MSMDAD Editor <ExternalLink className="ml-auto h-3.5 w-3.5" />
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
